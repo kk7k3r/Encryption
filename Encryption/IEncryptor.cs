@@ -2,7 +2,7 @@ namespace Encryption;
 
 public interface IEncryptor
 {
-    public string Encrypt(string text);
+    public byte[] Encrypt(string text);
 
-    public string Decrypt(string cipherText);
+    public string Decrypt(byte[] cipherText);
 }

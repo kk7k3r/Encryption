@@ -2,27 +2,28 @@ using System.Text;
 
 namespace Encryption;
 
-public class OneTypePadEncryptor(string key) : IEncryptor
+public class OneTypePadEncryptor(byte[] key) : IEncryptor
 {
-    private readonly string _key = key;
+    private readonly byte[] _key = key;
 
-    public string Encrypt(string text)
+    public byte[] Encrypt(string text)
     {
-        var cipher = new StringBuilder();
-        if (text.Length != _key.Length)
+        var textBytes = DataConverter.StringToByteArray(text);
+        var cipher = new List<byte>();
+        if (textBytes.Length != _key.Length)
         {
             throw new ArgumentException($"Text length must be equal to key length: {_key.Length}");
         }
 
-        for (var i = 0; i < text.Length; i++)
+        for (var i = 0; i < textBytes.Length; i++)
         {
-            cipher.Append(text[i] ^ _key[i]);
+            cipher.Add((byte)(textBytes[i] ^ _key[i]));
         }
 
-        return cipher.ToString();
+        return cipher.ToArray();
     }
 
-    public string Decrypt(string cipherText)
+    public string Decrypt(byte[] cipherText)
     {
         throw new NotImplementedException();
     }
