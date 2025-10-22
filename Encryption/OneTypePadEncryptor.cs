@@ -1,30 +1,15 @@
-using System.Text;
-
 namespace Encryption;
 
 public class OneTypePadEncryptor(byte[] key) : IEncryptor
 {
-    private readonly byte[] _key = key;
+    public byte[] Encrypt(string text) => PerformByteXor(DataConverter.StringToByteArray(text));
 
-    public byte[] Encrypt(string text)
+    public string Decrypt(byte[] cipherText) => DataConverter.ByteArrayToString(PerformByteXor(cipherText));
+
+    private byte[] PerformByteXor(byte[] bytes)
     {
-        var textBytes = DataConverter.StringToByteArray(text);
-        var cipher = new List<byte>();
-        if (textBytes.Length != _key.Length)
-        {
-            throw new ArgumentException($"Text length must be equal to key length: {_key.Length}");
-        }
-
-        for (var i = 0; i < textBytes.Length; i++)
-        {
-            cipher.Add((byte)(textBytes[i] ^ _key[i]));
-        }
-
-        return cipher.ToArray();
-    }
-
-    public string Decrypt(byte[] cipherText)
-    {
-        throw new NotImplementedException();
+        return bytes.Length != key.Length
+            ? throw new ArgumentException($"Bytes length must be equal to key length: {bytes.Length}")
+            : bytes.Select((b, i) => (byte)(b ^ key[i])).ToArray();
     }
 }
