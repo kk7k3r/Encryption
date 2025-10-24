@@ -21,12 +21,21 @@ public static class KeyManager
         {
             var groupKey = key.Select((b, j) =>
             {
-                var posShift = (byte)(i * MultiplierI + j *  MultiplierJ);
+                var posShift = (byte)(i * MultiplierI + j * MultiplierJ);
                 return (byte)(b ^ posShift);
             }).ToArray();
             group.Add(groupKey);
         }
 
         return group.ToArray();
+    }
+
+    public static void SaveGroupKeyInNewFile(byte[][] keys)
+    {
+        var fileName = $"keys/{DateTime.UtcNow:yyyyMMddHHmmss}.txt";
+        var lines = keys
+            .Select(b=> string.Join(" ", DataConverter.ByteArrayToHex(b)))
+            .ToList();
+        File.WriteAllLines(fileName, lines);
     }
 }
