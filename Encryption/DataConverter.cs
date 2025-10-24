@@ -1,10 +1,10 @@
 using System.Text;
-
+    
 namespace Encryption;
 
-public static class DataConverter
+public static class DataConverter   
 {
-    private static readonly Encoding Encoding = Encoding.UTF8;
+    private static readonly Encoding Encoding = Encoding.GetEncoding(1251);
 
     public static byte[] StringToByteArray(string input)
     {

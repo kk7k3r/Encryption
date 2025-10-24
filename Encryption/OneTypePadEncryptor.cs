@@ -9,7 +9,7 @@ public class OneTypePadEncryptor(byte[] key) : IEncryptor
     private byte[] PerformByteXor(byte[] bytes)
     {
         return bytes.Length != key.Length
-            ? throw new ArgumentException($"Bytes length must be equal to key length: {bytes.Length}")
+            ? throw new ArgumentException($"Bytes length must be equal to key length: keyLength: {bytes.Length}, textLength: {key.Length}")
             : bytes.Select((b, i) => (byte)(b ^ key[i])).ToArray();
     }
 }
