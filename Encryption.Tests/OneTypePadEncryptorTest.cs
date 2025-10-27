@@ -7,6 +7,7 @@ namespace Encryption.Tests;
 public class OneTypePadEncryptorTest
 {
     private readonly OneTypePadEncryptor _encryptor = new();
+
     [OneTimeSetUp]
     public void SetUp()
     {
