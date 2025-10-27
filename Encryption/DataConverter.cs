@@ -10,11 +10,10 @@ public static class DataConverter
 
     public static string ByteArrayToString(byte[] bytes) => Encoding.GetString(bytes);
 
-    public static string[] ByteArrayToHex(byte[] bytes) =>
-        bytes.Select(b => b.ToString("X2"))
-            .ToArray();
+    public static string ByteArrayToHex(byte[] bytes) =>
+        string.Join(" ", bytes.Select(b => b.ToString("X2")));
 
-    public static byte[] HexArrayToByteArray(string[] hex) =>
-        hex.Select(x => Convert.ToByte(x, 16))
+    public static byte[] HexArrayToByteArray(string hex) =>
+        hex.Split(" ").Select(x => Convert.ToByte(x, 16))
             .ToArray();
 }
